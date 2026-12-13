@@ -153,4 +153,15 @@ class HalamanTest extends TestCase
         $response->assertDontSee('Tabel Skor (S, R, Q)');
         $response->assertDontSee('<details', false);
     }
+
+    public function test_halaman_beranda_dan_katalog_memuat_widget_asisten_jelajah_jabar(): void
+    {
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('Asisten Jelajah Jabar');
+
+        $this->get('/katalog')
+            ->assertStatus(200)
+            ->assertSee('Asisten Jelajah Jabar');
+    }
 }
