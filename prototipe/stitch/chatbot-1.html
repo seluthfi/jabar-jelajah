@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelajah Jabar — Asisten Wisata</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#096444',
+        'primary-container': '#2e7d5b',
+        'primary-fixed': '#a4f3ca',
+        'primary-fixed-dim': '#88d6af',
+        'on-primary': '#ffffff',
+        'on-primary-container': '#d0ffe3',
+        'on-primary-fixed': '#002113',
+        'on-primary-fixed-variant': '#005236',
+        'inverse-primary': '#88d6af',
+        'secondary': '#8b5000',
+        'secondary-container': '#fea541',
+        'secondary-fixed': '#ffdcbe',
+        'secondary-fixed-dim': '#ffb870',
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#6d3e00',
+        'on-secondary-fixed': '#2c1600',
+        'on-secondary-fixed-variant': '#693c00',
+        'tertiary': '#2d6051',
+        'tertiary-container': '#467969',
+        'tertiary-fixed': '#b8eeda',
+        'tertiary-fixed-dim': '#9cd1be',
+        'on-tertiary': '#ffffff',
+        'on-tertiary-container': '#ccffec',
+        'on-tertiary-fixed': '#002018',
+        'on-tertiary-fixed-variant': '#1b4f41',
+        'error': '#ba1a1a',
+        'error-container': '#ffdad6',
+        'on-error': '#ffffff',
+        'on-error-container': '#93000a',
+        'surface': '#f8f9ff',
+        'surface-dim': '#d0dbed',
+        'surface-bright': '#f8f9ff',
+        'surface-variant': '#d9e3f6',
+        'surface-tint': '#176b4b',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#eff4ff',
+        'surface-container': '#e6eeff',
+        'surface-container-high': '#dee9fc',
+        'surface-container-highest': '#d9e3f6',
+        'background': '#f8f9ff',
+        'on-background': '#121c2a',
+        'on-surface': '#121c2a',
+        'on-surface-variant': '#3f4943',
+        'inverse-surface': '#27313f',
+        'inverse-on-surface': '#eaf1ff',
+        'outline': '#6f7a72',
+        'outline-variant': '#bec9c1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['48px', { lineHeight: '56px', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+  <!-- Background Homepage Replica (Dimmed beneath active chatbot overlay) -->
+  <div class="min-h-[1024px] flex flex-col bg-surface relative pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full bg-surface-container-lowest border-b border-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-xl">
+        <!-- Brand + Primary Nav -->
+        <div class="flex items-center gap-10">
+          <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-fixed text-primary">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="23" cy="9" r="3.5" fill="#fea541"></circle>
+                <path d="M4 23L12.5 11.5L18.5 19L22.5 14L28 23H4Z" fill="#096444"></path>
+                <path d="M4 25.5C9.5 23.5 15 23.5 28 25.5" stroke="#2e7d5b" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title" class="font-title text-title text-primary tracking-tight">Jelajah Jabar</span>
+          </a>
+
+          <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-sm">
+            <a href="#beranda" class="px-5 py-2 rounded-full bg-primary-container text-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Beranda</span>
+            </a>
+            <a href="#katalog" class="px-4 py-2 rounded-full text-on-surface-variant hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Katalog</span>
+            </a>
+            <a href="#rekomendasi" class="px-4 py-2 rounded-full text-on-surface-variant hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Cari Rekomendasi</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right Header CTA -->
+        <a href="#cari-wisata" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg shadow-sm hover:bg-secondary-fixed-dim transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">Cari Wisata</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1 flex flex-col items-center justify-center px-page-margin py-section text-center">
+      <div class="max-w-4xl mx-auto flex flex-col items-center gap-gutter-xl">
+
+        <!-- Eyebrow Pill -->
+        <div class="inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/40">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">eco</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Rekomendasi Cerdas Wisata Tanah Pasundan</span>
+        </div>
+
+        <!-- Display Headline -->
+        <h1 class="font-display text-display-mobile md:text-display text-on-surface text-balance">
+          <span data-design-text-token="display">Temukan wisata Jawa Barat yang</span>
+          <br>
+          <span data-design-text-token="display" class="text-primary italic">pas untukmu</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+          Jelajahi keindahan alam pegunungan, air terjun tersembunyi, hingga pantai eksotis di Jawa Barat sesuai preferensi liburanmu.
+        </p>
+
+        <!-- Primary CTA Row -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-lg bg-secondary-container text-on-secondary-container shadow-md hover:bg-secondary-fixed-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari Rekomendasi</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-lg bg-surface-container-lowest text-primary border border-outline-variant/60 shadow-sm hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">travel_explore</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajah Semua Wisata</span>
+          </button>
+        </div>
+
+        <!-- Bottom Trust Stats Card -->
+        <div class="mt-gutter-lg inline-flex flex-wrap items-center justify-center gap-gutter-xl px-8 py-4 rounded-lg bg-surface-container-lowest shadow-md border border-outline-variant/40">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">landscape</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">25++</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Destinasi Terkurasi</span>
+          </div>
+
+          <span class="w-1.5 h-1.5 rounded-full bg-outline-variant" aria-hidden="true"></span>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">10+</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kota &amp; Kabupaten</span>
+          </div>
+
+          <span class="w-1.5 h-1.5 rounded-full bg-outline-variant" aria-hidden="true"></span>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">100%</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ulasan Terpercaya</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Dimmed Backdrop Overlay -->
+    <div id="chatbot-backdrop" class="fixed inset-0 bg-on-surface/35 z-10 transition-opacity duration-surface-enter"></div>
+
+    <!-- Floating Chatbot Widget Container (Bottom-Right Corner) -->
+    <div class="fixed bottom-6 right-6 z-20 flex items-end gap-gutter-lg">
+
+      <!-- OPEN Chatbot Panel (380px x 560px, rounded-3xl / 24px, shadow-xl) -->
+      <section id="chatbot-panel" aria-label="Asisten Jelajah Jabar" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="width: 380px; height: 560px;" class="flex flex-col bg-surface-container-lowest rounded-xl shadow-xl border border-outline-variant/50 overflow-hidden">
+        <!-- Panel Header (#2e7d5b) -->
+        <header class="bg-primary-container px-4 py-3.5 flex items-center justify-between gap-gutter-sm shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Round Logo + Small Green Online Status Dot -->
+            <div class="relative shrink-0">
+              <div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm">
+                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="23" cy="9" r="3.5" fill="#fea541"></circle>
+                  <path d="M4 23L12.5 11.5L18.5 19L22.5 14L28 23H4Z" fill="#096444"></path>
+                  <path d="M4 25.5C9.5 23.5 15 23.5 28 25.5" stroke="#2e7d5b" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <span title="Online" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-primary-fixed border-2 border-primary-container"></span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <div class="flex flex-col min-w-0">
+              <h2 data-design-text-token="title" class="font-title text-title text-on-primary leading-tight">Asisten Jelajah Jabar</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Tanya seputar wisata Jawa Barat</p>
+            </div>
+          </div>
+
+          <!-- Header Action Icon Buttons -->
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button id="btn-refresh-chat" type="button" aria-label="Mulai ulang percakapan" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-primary hover:bg-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+            </button>
+            <button id="btn-close-chat" type="button" aria-label="Tutup asisten" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-primary hover:bg-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Panel Body -->
+        <div id="chat-messages" class="flex-1 bg-surface p-5 overflow-y-auto flex flex-col gap-gutter-lg">
+          <!-- Initial Bot Message Bubble -->
+          <div class="flex items-start gap-gutter-sm">
+            <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-lg rounded-tl-sm px-4 py-3.5 shadow-sm max-w-[92%]">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Halo! Saya asisten Jelajah Jabar. Mau cari pantai, gunung, atau wisata keluarga?
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Suggestion Chips -->
+          <div id="suggestion-chips" class="flex flex-wrap gap-gutter-sm">
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="suggestion-chip inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-surface-container-lowest border border-primary text-primary hover:bg-primary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Wisata murah di Bandung</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="suggestion-chip inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-surface-container-lowest border border-primary text-primary hover:bg-primary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pantai terbaik</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="suggestion-chip inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-surface-container-lowest border border-primary text-primary hover:bg-primary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Tempat sejuk untuk keluarga</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="suggestion-chip inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-surface-container-lowest border border-primary text-primary hover:bg-primary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Apa itu VIKOR?</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Footer -->
+        <footer class="bg-surface-container-lowest border-t border-outline-variant/50 px-4 pt-3.5 pb-3 flex flex-col gap-gutter-sm shrink-0">
+          <form id="chat-form" class="flex items-center gap-gutter-sm">
+            <input id="chat-input" type="text" placeholder="Tulis pertanyaanmu..." aria-label="Tulis pertanyaanmu" class="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-surface text-on-surface font-body text-body-md border border-outline-variant placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Kirim pertanyaan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container shadow-sm hover:bg-secondary-fixed-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[20px]">send</span>
+            </button>
+          </form>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+            Jawaban berdasarkan data destinasi di Jelajah Jabar. Cek ulang tiket dan jam buka.
+          </p>
+        </footer>
+      </section>
+
+      <!-- Round Floating Chatbot Launcher Button (#096444 + small orange notification dot) -->
+      <button id="chatbot-launcher" type="button" aria-label="Buka Asisten Jelajah Jabar" aria-expanded="true" class="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-xl hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">chat_bubble</span>
+        <span aria-hidden="true" class="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-secondary-container border-2 border-surface-container-lowest"></span>
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const panel = document.getElementById('chatbot-panel');
+      const backdrop = document.getElementById('chatbot-backdrop');
+      const launcher = document.getElementById('chatbot-launcher');
+      const closeBtn = document.getElementById('btn-close-chat');
+      const refreshBtn = document.getElementById('btn-refresh-chat');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const messages = document.getElementById('chat-messages');
+      const chips = document.querySelectorAll('.suggestion-chip');
+
+      const replies = {
+        'Wisata murah di Bandung': 'Beberapa pilihan hemat di Bandung: Tebing Keraton (mulai Rp17.000), Bukit Moko, dan Taman Hutan Raya Ir. H. Djuanda.',
+        'Pantai terbaik': 'Rekomendasi pantai favorit di Jawa Barat: Pantai Pangandaran, Pantai Batu Karas untuk berselancar, dan Pantai Santolo di Garut.',
+        'Tempat sejuk untuk keluarga': 'Untuk liburan keluarga yang sejuk, coba Kawah Putih Ciwidey, Kebun Raya Bogor, atau Orchid Forest Cikole di Lembang.',
+        'Apa itu VIKOR?': 'VIKOR adalah metode pengambilan keputusan multikriteria yang dipakai Jelajah Jabar untuk mengurutkan destinasi terbaik sesuai bobot preferensimu.'
+      };
+
+      function toggleChat(open) {
+        panel.hidden = !open;
+        backdrop.hidden = !open;
+        launcher.setAttribute('aria-expanded', String(open));
+      }
+
+      function appendMessage(text, isUser) {
+        const wrapper = document.createElement('div');
+        wrapper.className = isUser ? 'flex justify-end' : 'flex items-start gap-gutter-sm';
+
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'bg-primary text-on-primary rounded-lg rounded-tr-sm px-4 py-3 shadow-sm max-w-[85%]'
+          : 'bg-surface-container-lowest border border-outline-variant/40 rounded-lg rounded-tl-sm px-4 py-3.5 shadow-sm max-w-[92%]';
+
+        const p = document.createElement('p');
+        p.className = isUser
+          ? 'font-body text-body-md text-on-primary text-pretty'
+          : 'font-body text-body-md text-on-surface text-pretty';
+        p.textContent = text;
+
+        bubble.appendChild(p);
+        wrapper.appendChild(bubble);
+        messages.appendChild(wrapper);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function handleQuery(query) {
+        const trimmed = query.trim();
+        if (!trimmed) return;
+        appendMessage(trimmed, true);
+        const reply = replies[trimmed] || 'Terima kasih! Saya sedang mencarikan rekomendasi destinasi Jawa Barat yang sesuai dengan "' + trimmed + '".';
+        setTimeout(function () {
+          appendMessage(reply, false);
+        }, 250);
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          handleQuery(chip.textContent);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleQuery(input.value);
+        input.value = '';
+      });
+
+      closeBtn.addEventListener('click', function () {
+        toggleChat(false);
+      });
+
+      launcher.addEventListener('click', function () {
+        toggleChat(panel.hidden);
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        const dynamicBubbles = messages.querySelectorAll(':scope > div:nth-child(n+3)');
+        dynamicBubbles.forEach(function (el) { el.remove(); });
+        input.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>
