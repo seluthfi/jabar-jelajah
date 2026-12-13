@@ -56,3 +56,5 @@ function initHeader() {
 
 window.JJ = { initReveal, initImages, countUp, bump, reduceMotion };
 document.addEventListener('DOMContentLoaded', () => { initHeader(); initReveal(); initImages(); });
+
+import './chatbot';
